@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: india-stocks-postgres
+    environment:
+      POSTGRES_DB: india_stocks
+      POSTGRES_USER: india_stocks
+      POSTGRES_PASSWORD: local_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - india_stocks_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U india_stocks -d india_stocks"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  india_stocks_data:
